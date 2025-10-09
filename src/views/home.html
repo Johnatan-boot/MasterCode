@@ -3,44 +3,233 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mastercode | Empresa de Software | Home</title>
+  <title>MasterCode | Empresa de Software | Home</title>
+  
+  <!-- Fonte e Reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* --- RESET BÁSICO --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+    body {
+      background-color: #000;
+      color: #00ff00;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-  <!-- Estilos globais -->
-  <link rel="stylesheet" href="/home-mastercode-animation.css" />
-  <link rel="stylesheet" href="/animation.css" />
-  <link rel="stylesheet" href="/responsive.css" />
-  <link rel="stylesheet" href="/font-size-text.css" />
-  <link rel="stylesheet" href="/index.css" />
+    /* --- HEADERS E TITULOS --- */
+    h1, h2, h3, h4, h5 {
+      color: #00ff00;
+      text-shadow: 0 0 5px #00ff00;
+    }
+    h2 {
+      margin-bottom: 1rem;
+      color: #ff00ff;
+      text-shadow: 0 0 8px #ff00ff;
+    }
+    p {
+      margin-bottom: 1rem;
+    }
+
+    /* --- CONTAINER PRINCIPAL --- */
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+      padding: 2rem;
+    }
+
+    /* --- MATRIX CANVAS --- */
+    .matrix-section {
+      position: relative;
+      width: 100%;
+      height: 50vh;
+      overflow: hidden;
+    }
+    .matrix-section canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* --- GRID DE MÍDIA --- */
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .carousel-area, .video-area {
+      border: 2px solid #ff00ff;
+      padding: 1rem;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.6);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .carousel-area:hover, .video-area:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 15px #ff00ff;
+    }
+    .video-area iframe {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 16/9;
+      border-radius: 8px;
+      border: none;
+    }
+
+    /* --- DESTAQUES E DEPOIMENTOS --- */
+    .highlights, .depoimentos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .highlight-card, .testimonial-card {
+      background: rgba(0,0,0,0.7);
+      border: 2px solid #00ff00;
+      border-radius: 10px;
+      padding: 1.5rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .highlight-card:hover, .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 10px #00ff00;
+    }
+
+    /* --- CTA --- */
+    .cta-section {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: rgba(255,0,255,0.1);
+      border-radius: 12px;
+    }
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .cta-btn {
+      background-color: #ff00ff;
+      color: #000;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+    .cta-btn:hover {
+      background-color: #ff66ff;
+      transform: translateY(-3px);
+    }
+    .fade-effect {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .fade-effect.show {
+      opacity: 1;
+    }
+
+    /* --- MAPA --- */
+    .mapa-section {
+      text-align: center;
+    }
+    .mapa-container iframe {
+      width: 100%;
+      height: 400px;
+      border-radius: 12px;
+      border: 2px solid #ff00ff;
+    }
+
+    /* --- NÚMEROS --- */
+    .numeros-section {
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+    .numeros-grid {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+    .numeros-grid div {
+      background: rgba(0,0,0,0.6);
+      border: 2px solid #00ff00;
+      border-radius: 12px;
+      padding: 2rem;
+      min-width: 150px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .numeros-grid div:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 10px #00ff00;
+    }
+
+    /* --- TERMINAL QUOTE --- */
+    .terminal-quote {
+      font-family: monospace;
+      color: #00ff00;
+      text-align: center;
+      margin: 2rem 0;
+      font-size: 1.2rem;
+      animation: blink 1.2s infinite;
+    }
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+
+    /* --- RESPONSIVO --- */
+    @media(max-width: 1024px){
+      .media-grid { grid-template-columns: 1fr; }
+    }
+    @media(max-width: 600px){
+      .cta-buttons { flex-direction: column; gap: 0.5rem; }
+      .numeros-grid { flex-direction: column; gap: 1rem; }
+    }
+
+  </style>
 </head>
 <body>
+
   <custom-header></custom-header>
 
- <!-- Matrix Effect -->
-<section class="matrix-section">
-  <canvas id="matrixCanvas"></canvas>
-</section>
+  <main>
+    <!-- Matrix -->
+    <section class="matrix-section">
+      <canvas id="matrixCanvas"></canvas>
+    </section>
 
-<!-- Colunas: Carrossel + Vídeo -->
-<section class="media-grid">
-  <div class="carousel-area">
-    <carousel-component></carousel-component>
-  </div>
-  <div class="video-area">
-    <iframe
-      src="https://www.youtube.com/embed/hMbexEPAOQI?si=CYscfw1_0Rtiv5fN"
-      title="Vídeo MasterCode"
-      frameborder="0"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowfullscreen
-      loading="lazy">
-    </iframe>
-  </div>
-</section>
+    <!-- Grid de mídia -->
+    <section class="media-grid">
+      <div class="carousel-area">
+        <carousel-component></carousel-component>
+      </div>
+      <div class="video-area">
+        <iframe
+          src="https://www.youtube.com/embed/hMbexEPAOQI?si=CYscfw1_0Rtiv5fN"
+          title="Vídeo MasterCode"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+    </section>
 
-
-
-
-    <!-- Destaques em grid -->
+    <!-- Destaques -->
     <section class="highlights">
       <highlight-section></highlight-section>
     </section>
@@ -50,14 +239,14 @@
       <highlight-section></highlight-section>
     </section>
 
-    <!-- Call to Action -->
+    <!-- CTA -->
     <section class="cta-section">
       <h2>Transforme sua carreira com a MasterCode</h2>
       <div class="cta-buttons">
         <button class="cta-btn">Inscreva-se Agora</button>
         <button class="cta-btn" id="trigger-comments">Mostrar Comentários</button>
       </div>
-      <div id="comments-container" class="fade-effect hidden">  
+      <div id="comments-container" class="fade-effect">
         <p>“Ótimo curso! Aprendi muito” – João</p>
         <p>“A melhor plataforma para devs” – Maria</p>
       </div>
@@ -70,55 +259,45 @@
     <section class="mapa-section">
       <h2>Estamos Aqui</h2>
       <div class="mapa-container">
-        <iframe src="https://www.google.com/maps/embed?pb=..." allowfullscreen="" loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe src="https://www.google.com/maps/embed?pb=..." allowfullscreen="" loading="lazy"></iframe>
       </div>
     </section>
 
-    <!-- Posts recentes e parceiros -->
+    <!-- Números -->
+    <section class="numeros-section">
+      <h2>Impacto da MasterCode</h2>
+      <div class="numeros-grid">
+        <div><h3>+5.000</h3><p>Alunos formados</p></div>
+        <div><h3>99%</h3><p>Satisfação geral</p></div>
+        <div><h3>+120</h3><p>Projetos entregues</p></div>
+      </div>
+    </section>
+
+    <!-- Terminal Quote -->
+    <section class="terminal-quote">
+      <p>&gt; Transformando código em carreira...</p>
+    </section>
+
+    <!-- Posts e parceiros -->
     <latest-posts></latest-posts>
     <partners-section></partners-section>
+
   </main>
-  <section class="numeros-section">
-  <h2>Impacto da MasterCode</h2>
-  <div class="numeros-grid">
-    <div>
-      <h3>+5.000</h3>
-      <p>Alunos formados</p>
-    </div>
-    <div>
-      <h3>99%</h3>
-      <p>Satisfação geral</p>
-    </div>
-    <div>
-      <h3>+120</h3>
-      <p>Projetos entregues</p>
-    </div>
-  </div>
-</section>
-<section class="terminal-quote">
-  <p>&gt; Transformando código em carreira...</p>
-</section>
 
-
-  <!-- Contato e Rodapé -->
+  <!-- Contato e rodapé -->
   <contato-component></contato-component>
   <footer-component></footer-component>
 
-   <!-- Scripts -->
-   <!-- Script da Animação Matrix -->
-<script src="/scripts/home-mastercode-animation.js"></script>
+  <!-- Scripts -->
+  <script src="/scripts/home-mastercode-animation.js"></script>
   <script src="/scripts/index.js"></script>
-  <script src="/components/homeComponent.js"></script>
-  <script src="/components/carousselBootstrap.js"></script>
-  <script src="/components/highlightSectionComponent.js"></script>
-  <script src="/components/faqSectionComponent.js"></script>
-  <script src="/components/latestPostComponent.js"></script>
-  <script src="/components/partnersSectionComponent.js"></script>
-  <script src="/components/headerComponents.js"></script>
-  <script src="/components/cardComponent.js"></script>
-  <script src="/components/formComponent.js"></script>
-  <script src="/components/contatoComponent.js"></script>
-  <script src="/components/footerComponent.js"></script>
+  <script src="/components/*.js"></script>
+  <script>
+    const commentsBtn = document.getElementById('trigger-comments');
+    const commentsContainer = document.getElementById('comments-container');
+    commentsBtn.addEventListener('click', () => {
+      commentsContainer.classList.toggle('show');
+    });
+  </script>
 </body>
 </html>
